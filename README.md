@@ -23,7 +23,7 @@
 Dwindle is a menu bar app for Mac that spots API keys, tokens and private keys when you copy them, clears them from the clipboard after 30 seconds, and holds a ⌘V before a secret lands in an app you haven't trusted. The detector is a small Rust library with no OS calls; the app around it is Swift and AppKit. No network code, no telemetry, and nothing it sees is written anywhere.
 
 > [!NOTE]
-> There is no release yet. Until the first signed build is out, [build it from source](#build).
+> [Download the latest release](https://github.com/ayaans16/dwindle/releases/latest), open the DMG and drag Dwindle to Applications. It is notarized by Apple and runs on Apple silicon and Intel. You can also [build it from source](#build).
 
 ## How it works
 
@@ -87,7 +87,7 @@ The `KEY=value` rule needs a value of 8 or more characters with a letter and a d
 | M0 Spike | Pasteboard polling, concealed items, privacy prompts | Done on macOS 26; [findings](docs/m0-findings.md). The denied-read case and macOS 14 are still to check |
 | M1 Detect and clear | Detector, menu bar icon, auto-clear | Done |
 | M2 Paste guard | Event tap, allowlist, warning panel, Accessibility onboarding | Done |
-| M3 Polish and ship | Settings window, launch at login, pause, `KEY=value` fallback, signed DMG, landing page | Built, signed and notarized. Not published yet |
+| M3 Polish and ship | Settings window, launch at login, pause, `KEY=value` fallback, signed DMG, landing page | Done; [v0.1.0](https://github.com/ayaans16/dwindle/releases/tag/v0.1.0) is out |
 
 Decisions on the PRD's open questions are in [docs/decisions.md](docs/decisions.md); the full spec is [docs/PRD.md](docs/PRD.md).
 
