@@ -927,7 +927,8 @@ fn constant_bodies_have_the_lengths_the_rules_expect() {
 }
 
 /// Worst-case inputs packed with prefixes must still scan in linear time.
-/// The PRD budget is 50 ms for 64 KB; the bound here is loose so debug builds pass.
+/// The PRD budget is 50 ms for 64 KB. The bound here is loose because CI also runs
+/// this as a debug build under Rosetta; a quadratic scan still takes far longer.
 #[test]
 fn adversarial_inputs_at_the_size_limit_stay_fast() {
     let fillers = [
@@ -953,7 +954,7 @@ fn adversarial_inputs_at_the_size_limit_stay_fast() {
         let _ = detect(&text);
         let elapsed = start.elapsed();
         assert!(
-            elapsed < Duration::from_millis(500),
+            elapsed < Duration::from_secs(2),
             "filler {filler:?} took {elapsed:?}"
         );
     }
