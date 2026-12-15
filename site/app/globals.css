@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Colours come from the app icon: a dark bezel around an ember screen
+   (plum at the top, through rose, to ember and a warm glow at the bottom). */
+@theme {
+  --color-night: #0b0b0e;
+  --color-bezel: #141419;
+  --color-raised: #1c1c23;
+  --color-line: #2a2a33;
+  --color-ink: #f6efe6;
+  --color-muted: #a59ca6;
+  --color-plum: #3a0f3f;
+  --color-rose: #c2366b;
+  --color-ember: #ff8a5c;
+  --color-glow: #fff0cf;
+  --color-armed: #ff8a5c;
+  --color-cleared: #7ee2a8;
+  --color-danger: #ff5c7a;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-ember) 45%, transparent);
+}
+
+/* The icon's screen, as a background. */
+.ember-screen {
+  background:
+    radial-gradient(120% 70% at 50% 105%, color-mix(in srgb, var(--color-glow) 85%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--color-plum) 0%, var(--color-rose) 45%, var(--color-ember) 82%, var(--color-glow) 100%);
+}
+
+.ember-text {
+  background: linear-gradient(100deg, var(--color-rose), var(--color-ember) 55%, var(--color-glow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ember-button {
+  background: linear-gradient(180deg, #ffa178, var(--color-ember) 55%, #f0704a);
+  color: #1d0a12;
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--color-ember) 70%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.ember-button:hover {
+  filter: brightness(1.06);
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pop {
+  animation: pop 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pop {
+    animation: none;
+  }
+}
