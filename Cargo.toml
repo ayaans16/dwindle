@@ -4,5 +4,5 @@ members = ["core", "tools/uniffi-bindgen"]
 
 [workspace.package]
 edition = "2024"
-license = "UNLICENSED"
+license = "GPL-3.0-or-later"
 publish = false

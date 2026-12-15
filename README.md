@@ -140,4 +140,9 @@ Shorten the 30-second timer while testing with `defaults write com.ayaanshaikh.c
 
 ## License
 
-Not chosen yet; it's one of the PRD's open questions. Until then, all rights reserved.
+Clippy is free software under the [GNU General Public License v3.0 or later](LICENSE). You can use, study, change and share it. If you distribute a changed version, you must release its source under the same licence.
+
+> [!NOTE]
+> The GPL's terms conflict with the Mac App Store's, so Clippy ships as a notarized DMG instead.
+
+Its dependencies keep their own licences (MIT, Apache-2.0, MPL-2.0 and similar), all of which are compatible with the GPL.
