@@ -13,17 +13,21 @@ VERSION="${VERSION:-0.1.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
 cd "$(dirname "$0")/.."
 
-ARCH_FLAGS=""
 if [ "${UNIVERSAL:-0}" = 1 ]; then
-    ARCH_FLAGS="--arch arm64 --arch x86_64"
-fi
-# shellcheck disable=SC2086 # ARCH_FLAGS is a list of options
-swift build -c release $ARCH_FLAGS --product "$PRODUCT"
-# shellcheck disable=SC2086
-BIN="$(swift build -c release $ARCH_FLAGS --show-bin-path)/$PRODUCT"
-if [ "${UNIVERSAL:-0}" = 1 ] && ! { lipo "$BIN" -verify_arch arm64 && lipo "$BIN" -verify_arch x86_64; }; then
-    echo "error: $BIN is not universal; is the x86_64 Rust target installed?" >&2
-    exit 1
+    # One build per architecture, then lipo. Passing both --arch flags at once
+    # fails to link the static core library with Xcode 26's SwiftPM. Each build
+    # is copied out first, because Xcode 27 writes both to the same path.
+    mkdir -p build
+    for arch in arm64 x86_64; do
+        swift build -c release --arch "$arch" --product "$PRODUCT"
+        cp "$(swift build -c release --arch "$arch" --show-bin-path)/$PRODUCT" "build/$PRODUCT-$arch"
+    done
+    BIN="build/$PRODUCT-universal"
+    lipo -create "build/$PRODUCT-arm64" "build/$PRODUCT-x86_64" -output "$BIN"
+    rm -f "build/$PRODUCT-arm64" "build/$PRODUCT-x86_64"
+else
+    swift build -c release --product "$PRODUCT"
+    BIN="$(swift build -c release --show-bin-path)/$PRODUCT"
 fi
 
 APP="build/$NAME.app"
