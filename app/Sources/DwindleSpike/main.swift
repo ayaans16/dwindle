@@ -70,10 +70,10 @@ final class SpikeController: NSObject {
     func start() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.image = NSImage(
-            systemSymbolName: "doc.on.clipboard", accessibilityDescription: "clippy spike")
+            systemSymbolName: "doc.on.clipboard", accessibilityDescription: "dwindle spike")
         let menu = NSMenu()
         menu.addItem(
-            withTitle: "Quit clippy spike", action: #selector(NSApplication.terminate(_:)),
+            withTitle: "Quit dwindle spike", action: #selector(NSApplication.terminate(_:)),
             keyEquivalent: "q")
         item.menu = menu
         statusItem = item

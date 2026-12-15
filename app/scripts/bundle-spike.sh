@@ -3,4 +3,4 @@
 # the spike itself, not to the terminal that launched it. Its separate bundle id
 # keeps test privacy decisions away from the real app's.
 set -eu
-exec "$(dirname "$0")/bundle.sh" ClippySpike dev.clippy.spike ClippySpike
+exec "$(dirname "$0")/bundle.sh" DwindleSpike dev.dwindle.spike DwindleSpike

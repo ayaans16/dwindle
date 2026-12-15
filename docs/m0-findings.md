@@ -1,5 +1,7 @@
 # M0 findings: pasteboard polling and privacy
 
+_Recorded before the app was renamed from Clippy to Dwindle; names and bundle ids below are the ones used in the test._
+
 Recorded 2026-12-14 on macOS 26.6.2 (25G83), Apple silicon, Xcode SDK 27.2, Swift 6.4.2.
 
 ## Setup

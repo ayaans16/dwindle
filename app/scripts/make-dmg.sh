@@ -1,9 +1,9 @@
 #!/bin/sh
-# Builds a release Clippy.app (hardened runtime, secure timestamp), wraps it in
+# Builds a release Dwindle.app (hardened runtime, secure timestamp), wraps it in
 # a signed DMG with an Applications shortcut, and notarizes it when it can.
 #
 #   CODESIGN_IDENTITY="Developer ID Application: <name> (<team>)" \
-#   NOTARY_PROFILE=clippy-notary VERSION=0.1.0 app/scripts/make-dmg.sh
+#   NOTARY_PROFILE=<profile> VERSION=0.1.0 app/scripts/make-dmg.sh
 #
 # Env:
 #   CODESIGN_IDENTITY  required. A "Developer ID Application" identity for a
@@ -30,15 +30,15 @@ if ! rustup target list --installed | grep -qx x86_64-apple-darwin; then
 fi
 
 scripts/bundle-app.sh
-codesign --verify --strict --deep build/Clippy.app
+codesign --verify --strict --deep build/Dwindle.app
 
-DMG="build/Clippy-$VERSION.dmg"
+DMG="build/Dwindle-$VERSION.dmg"
 STAGING="build/dmg"
 rm -rf "$STAGING" "$DMG"
 mkdir -p "$STAGING"
-cp -R build/Clippy.app "$STAGING/"
+cp -R build/Dwindle.app "$STAGING/"
 ln -s /Applications "$STAGING/Applications"
-hdiutil create -quiet -volname "Clippy" -srcfolder "$STAGING" -fs HFS+ -format UDZO -ov "$DMG"
+hdiutil create -quiet -volname "Dwindle" -srcfolder "$STAGING" -fs HFS+ -format UDZO -ov "$DMG"
 rm -rf "$STAGING"
 codesign --force --timestamp --sign "$CODESIGN_IDENTITY" "$DMG"
 codesign --verify --strict "$DMG"

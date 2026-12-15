@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds clippy-core, then the Clippy menu bar app as app/build/Clippy.app.
+# Builds dwindle-core, then the Dwindle menu bar app as app/build/Dwindle.app.
 set -eu
 DIR="$(dirname "$0")"
 "$DIR/build-core.sh"
-exec "$DIR/bundle.sh" Clippy com.ayaanshaikh.clippy Clippy
+exec "$DIR/bundle.sh" Dwindle com.ayaanshaikh.dwindle Dwindle

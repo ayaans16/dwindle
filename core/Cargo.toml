@@ -1,13 +1,13 @@
 [package]
-name = "clippy-core"
+name = "dwindle-core"
 version = "0.1.0"
-description = "Secret detection, policy and timers for clippy. No OS calls."
+description = "Secret detection, policy and timers for dwindle. No OS calls."
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
 
 [lib]
-name = "clippy_core"
+name = "dwindle_core"
 # staticlib is linked into the Swift app; cdylib is only read by uniffi-bindgen.
 crate-type = ["lib", "staticlib", "cdylib"]
 

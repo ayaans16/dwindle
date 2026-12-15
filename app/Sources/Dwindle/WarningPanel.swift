@@ -34,7 +34,7 @@ final class WarningPanel: NSPanel {
 
         let title = "Paste \(patternLabel) into \(appName)?"
         let message = NSTextField(wrappingLabelWithString:
-            "A secret is on the clipboard and \(appName) isn't on your allowed list. Clippy held this paste.")
+            "A secret is on the clipboard and \(appName) isn't on your allowed list. Dwindle held this paste.")
         message.textColor = .secondaryLabelColor
         let heading = NSTextField(labelWithString: title)
         heading.font = .boldSystemFont(ofSize: NSFont.systemFontSize + 1)

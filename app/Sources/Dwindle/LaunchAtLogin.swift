@@ -6,7 +6,7 @@ import ServiceManagement
 enum LaunchAtLogin {
     static var isEnabled: Bool { SMAppService.mainApp.status == .enabled }
 
-    /// The user turned it on but has to approve Clippy in System Settings > General > Login Items.
+    /// The user turned it on but has to approve Dwindle in System Settings > General > Login Items.
     static var needsApproval: Bool { SMAppService.mainApp.status == .requiresApproval }
 
     static func set(_ enabled: Bool) throws {

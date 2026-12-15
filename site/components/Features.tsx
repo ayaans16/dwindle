@@ -9,7 +9,7 @@ const features = [
   },
   {
     title: "Paste guard",
-    body: "Press ⌘V with a secret on the clipboard and Clippy holds the paste until you decide: cancel and clear, allow once, or always allow in that app.",
+    body: "Press ⌘V with a secret on the clipboard and Dwindle holds the paste until you decide: cancel and clear, allow once, or always allow in that app.",
   },
   {
     title: "Per-app allowlist",
@@ -17,7 +17,7 @@ const features = [
   },
   {
     title: "Plays nice with password managers",
-    body: "Items marked concealed are skipped, so Clippy never fights the tool that already handles them.",
+    body: "Items marked concealed are skipped, so Dwindle never fights the tool that already handles them.",
   },
   {
     title: "Catches the odd ones",
@@ -41,7 +41,7 @@ export function Features() {
       <div className="mx-auto max-w-5xl px-5 py-20">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Small app, specific job.</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Clippy does one thing: keep secrets from lingering on, or leaking from, your clipboard.
+          Dwindle does one thing: keep secrets from lingering on, or leaking from, your clipboard.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {features.map((f, i) => (

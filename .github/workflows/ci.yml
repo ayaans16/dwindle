@@ -37,7 +37,7 @@ jobs:
       - name: Test
         run: cargo test --workspace --locked
       - name: Test the Intel build under Rosetta
-        run: cargo test -p clippy-core --target x86_64-apple-darwin --locked
+        run: cargo test -p dwindle-core --target x86_64-apple-darwin --locked
       - name: Build the universal app (ad-hoc signed)
         run: UNIVERSAL=1 app/scripts/bundle-app.sh
 

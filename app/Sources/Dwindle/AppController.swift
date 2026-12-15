@@ -1,8 +1,8 @@
 import AppKit
-import ClippyCore
+import DwindleCore
 import os
 
-private let logger = Logger(subsystem: "com.ayaanshaikh.clippy", category: "guard")
+private let logger = Logger(subsystem: "com.ayaanshaikh.dwindle", category: "guard")
 private let concealedType = NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType")
 
 private enum DefaultsKey {
@@ -34,7 +34,7 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
     private let pasteGuard = PasteGuard()
     /// Reads run off the main thread: on newer macOS a read can block on a
     /// privacy alert for seconds (docs/m0-findings.md).
-    private let readQueue = DispatchQueue(label: "com.ayaanshaikh.clippy.read", qos: .userInitiated)
+    private let readQueue = DispatchQueue(label: "com.ayaanshaikh.dwindle.read", qos: .userInitiated)
     private let ownBundleID = Bundle.main.bundleIdentifier
 
     private var lastChangeCount: Int
@@ -66,7 +66,7 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
     private var pausedUntil: Date?
 
     override init() {
-        // `defaults write com.ayaanshaikh.clippy ClearAfterSeconds -float 5` overrides the
+        // `defaults write com.ayaanshaikh.dwindle ClearAfterSeconds -float 5` overrides the
         // PRD default of 30 s until the settings window exists.
         let seconds = UserDefaults.standard.double(forKey: DefaultsKey.clearAfterSeconds)
         let clearAfterMs = seconds > 0 ? UInt64(seconds * 1000) : defaultClearAfterMs()
@@ -137,7 +137,7 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
         menu.addItem(settingsItem)
         menu.addItem(.separator())
         menu.addItem(
-            withTitle: "Quit Clippy", action: #selector(NSApplication.terminate(_:)),
+            withTitle: "Quit Dwindle", action: #selector(NSApplication.terminate(_:)),
             keyEquivalent: "q")
         item.menu = menu
         statusItem = item
@@ -199,7 +199,7 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
         }
     }
 
-    /// The app in front when the copy was seen, never Clippy itself.
+    /// The app in front when the copy was seen, never Dwindle itself.
     private func sourceAppBundleID() -> String {
         let id = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         return id == ownBundleID ? "unknown" : (id ?? "unknown")
@@ -358,7 +358,7 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
             Paste Guard holds Cmd+V when a flagged secret is on the clipboard and the app \
             you're pasting into isn't on your allowed list, then asks what to do.
 
-            To hold a keystroke, macOS requires the Accessibility permission. Clippy only \
+            To hold a keystroke, macOS requires the Accessibility permission. Dwindle only \
             looks for Cmd+V. It doesn't record what you type, and detection and auto-clear \
             keep working without this permission.
             """
@@ -496,7 +496,7 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
 
     // MARK: Settings
 
-    /// Opening Clippy again while it runs (Finder, Spotlight, `open`) shows
+    /// Opening Dwindle again while it runs (Finder, Spotlight, `open`) shows
     /// Settings, for anyone who can't find the menu bar icon.
     nonisolated func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         MainActor.assumeIsolated { showSettings() }
@@ -565,22 +565,22 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
             symbol = "pause.circle"
             button.title = ""
             statusLine.title = "Paused"
-            accessibility = "Clippy: paused"
+            accessibility = "Dwindle: paused"
         case .idle:
             symbol = "doc.on.clipboard"
             button.title = ""
             statusLine.title = "Watching the clipboard"
-            accessibility = "Clippy: watching the clipboard"
+            accessibility = "Dwindle: watching the clipboard"
         case .armed:
             symbol = "key.fill"
             button.title = " \(seconds)s"
             statusLine.title = "\(label) on clipboard, clears in \(seconds) s"
-            accessibility = "Clippy: \(label) on clipboard, clears in \(seconds) seconds"
+            accessibility = "Dwindle: \(label) on clipboard, clears in \(seconds) seconds"
         case .cleared:
             symbol = "checkmark.shield"
             button.title = ""
             statusLine.title = "Cleared \(label)"
-            accessibility = "Clippy: cleared \(label)"
+            accessibility = "Dwindle: cleared \(label)"
         }
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: accessibility)
         image?.isTemplate = true

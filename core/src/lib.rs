@@ -1,4 +1,4 @@
-//! clippy-core: secret detection, policy and timers. No OS calls live here.
+//! dwindle-core: secret detection, policy and timers. No OS calls live here.
 
 mod detector;
 mod ffi;

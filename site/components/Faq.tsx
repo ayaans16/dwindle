@@ -1,6 +1,6 @@
 const items = [
   {
-    q: "Does Clippy read everything I copy?",
+    q: "Does Dwindle read everything I copy?",
     a: "It checks each new text copy in memory against known secret formats and moves on. Nothing is stored or sent anywhere. Copies over 64 KB are skipped.",
   },
   {
@@ -9,11 +9,11 @@ const items = [
   },
   {
     q: "What about my password manager?",
-    a: "Managers mark what they copy as concealed. Clippy respects that marker and leaves those items alone, since the manager already clears them.",
+    a: "Managers mark what they copy as concealed. Dwindle respects that marker and leaves those items alone, since the manager already clears them.",
   },
   {
     q: "Clipboard managers like Raycast or Maccy?",
-    a: "A clipboard manager can store a secret before Clippy clears it. Check that yours ignores concealed items, or exclude the apps you copy secrets from.",
+    a: "A clipboard manager can store a secret before Dwindle clears it. Check that yours ignores concealed items, or exclude the apps you copy secrets from.",
   },
   {
     q: "What can it not stop?",

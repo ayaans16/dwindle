@@ -1,7 +1,7 @@
 [package]
 name = "uniffi-bindgen"
 version = "0.1.0"
-description = "Generates the Swift bindings for clippy-core. Build tool only; not shipped."
+description = "Generates the Swift bindings for dwindle-core. Build tool only; not shipped."
 edition.workspace = true
 license.workspace = true
 publish.workspace = true

@@ -1,8 +1,8 @@
 #!/bin/sh
-# Builds clippy-core as a static library, generates its Swift bindings with
+# Builds dwindle-core as a static library, generates its Swift bindings with
 # UniFFI, and packages both for SwiftPM:
-#   app/Frameworks/ClippyCoreFFI.xcframework  (static lib + C header + modulemap)
-#   app/Sources/ClippyCore/clippy_core.swift   (generated Swift API)
+#   app/Frameworks/DwindleCoreFFI.xcframework  (static lib + C header + modulemap)
+#   app/Sources/DwindleCore/dwindle_core.swift   (generated Swift API)
 # Run it after any change to core/ and before `swift build --package-path app`.
 set -eu
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -17,31 +17,31 @@ mkdir -p "$OUT/headers"
 LIBS=""
 for target in aarch64-apple-darwin x86_64-apple-darwin; do
     if rustup target list --installed | grep -qx "$target"; then
-        cargo build --profile "$PROFILE" -p clippy-core --target "$target"
-        LIBS="$LIBS target/$target/$PROFILE/libclippy_core.a"
+        cargo build --profile "$PROFILE" -p dwindle-core --target "$target"
+        LIBS="$LIBS target/$target/$PROFILE/libdwindle_core.a"
     else
         echo "note: Rust target $target not installed; skipping it" >&2
     fi
 done
 # shellcheck disable=SC2086
-lipo -create $LIBS -output "$OUT/libclippy_core.a"
-lipo -info "$OUT/libclippy_core.a"
+lipo -create $LIBS -output "$OUT/libdwindle_core.a"
+lipo -info "$OUT/libdwindle_core.a"
 
 # Bindings come from the metadata in the host-arch dylib.
 HOST="$(rustc -vV | sed -n 's/^host: //p')"
 cargo run -q -p uniffi-bindgen -- generate \
-    --library "target/$HOST/$PROFILE/libclippy_core.dylib" \
+    --library "target/$HOST/$PROFILE/libdwindle_core.dylib" \
     --language swift --out-dir "$OUT/bindings"
 
-cp "$OUT/bindings/clippy_coreFFI.h" "$OUT/headers/"
-cp "$OUT/bindings/clippy_coreFFI.modulemap" "$OUT/headers/module.modulemap"
+cp "$OUT/bindings/dwindle_coreFFI.h" "$OUT/headers/"
+cp "$OUT/bindings/dwindle_coreFFI.modulemap" "$OUT/headers/module.modulemap"
 
-rm -rf app/Frameworks/ClippyCoreFFI.xcframework
+rm -rf app/Frameworks/DwindleCoreFFI.xcframework
 mkdir -p app/Frameworks
 xcodebuild -create-xcframework \
-    -library "$OUT/libclippy_core.a" -headers "$OUT/headers" \
-    -output app/Frameworks/ClippyCoreFFI.xcframework >/dev/null
+    -library "$OUT/libdwindle_core.a" -headers "$OUT/headers" \
+    -output app/Frameworks/DwindleCoreFFI.xcframework >/dev/null
 
-mkdir -p app/Sources/ClippyCore
-cp "$OUT/bindings/clippy_core.swift" app/Sources/ClippyCore/clippy_core.swift
-echo "built app/Frameworks/ClippyCoreFFI.xcframework and app/Sources/ClippyCore/clippy_core.swift"
+mkdir -p app/Sources/DwindleCore
+cp "$OUT/bindings/dwindle_core.swift" app/Sources/DwindleCore/dwindle_core.swift
+echo "built app/Frameworks/DwindleCoreFFI.xcframework and app/Sources/DwindleCore/dwindle_core.swift"

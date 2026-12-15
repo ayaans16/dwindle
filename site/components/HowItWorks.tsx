@@ -4,7 +4,7 @@ const steps: { label: string; phase: Phase; body: string }[] = [
   {
     label: "Copy",
     phase: "idle",
-    body: "You copy a token. Clippy checks the text in memory against known formats and notes which app it came from.",
+    body: "You copy a token. Dwindle checks the text in memory against known formats and notes which app it came from.",
   },
   {
     label: "Armed",
@@ -14,7 +14,7 @@ const steps: { label: string; phase: Phase; body: string }[] = [
   {
     label: "Paste or expire",
     phase: "cleared",
-    body: "Paste into a trusted app and it just works. Reach for an unlisted one and Clippy asks first. Otherwise the clipboard empties when the timer ends.",
+    body: "Paste into a trusted app and it just works. Reach for an unlisted one and Dwindle asks first. Otherwise the clipboard empties when the timer ends.",
   },
 ];
 

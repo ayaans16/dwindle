@@ -69,13 +69,13 @@ final class SettingsWindowController {
         if window == nil {
             let hosting = NSHostingController(rootView: SettingsView(model: model))
             let window = NSWindow(contentViewController: hosting)
-            window.title = "Clippy Settings"
+            window.title = "Dwindle Settings"
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.center()
             self.window = window
         }
-        // Clippy has no Dock icon, so bring it forward or the window opens behind others.
+        // Dwindle has no Dock icon, so bring it forward or the window opens behind others.
         NSApp.activate()
         window?.makeKeyAndOrderFront(nil)
     }
@@ -136,13 +136,13 @@ private struct GeneralSettings: View {
             }
 
             Section {
-                Toggle("Launch Clippy at login", isOn: Binding(
+                Toggle("Launch Dwindle at login", isOn: Binding(
                     get: { model.launchAtLogin },
                     set: { model.actions?.setLaunchAtLogin($0) }
                 ))
                 if model.launchNeedsApproval {
                     HStack {
-                        Label("Approve Clippy in Login Items", systemImage: "exclamationmark.triangle")
+                        Label("Approve Dwindle in Login Items", systemImage: "exclamationmark.triangle")
                             .foregroundStyle(.orange)
                         Spacer()
                         Button("Open Settings…") { LaunchAtLogin.openLoginItemsSettings() }

@@ -30,7 +30,7 @@ export function Demo() {
   useEffect(() => {
     if (phase === "armed" && left <= 0) {
       setPhase("cleared");
-      setNote("Timer ran out. Clippy cleared the clipboard.");
+      setNote("Timer ran out. Dwindle cleared the clipboard.");
     }
   }, [phase, left]);
 
@@ -38,7 +38,7 @@ export function Demo() {
     setPhase("armed");
     setLeft(START);
     setWarn(null);
-    setNote("Copied. Clippy flagged a GitHub token and started the timer.");
+    setNote("Copied. Dwindle flagged a GitHub token and started the timer.");
   }
 
   function clearNow() {
@@ -171,7 +171,7 @@ export function Demo() {
               </div>
               <p className="mt-3 text-sm font-semibold text-ink">Paste GitHub token into {warn.name}?</p>
               <p className="mt-1.5 text-xs leading-relaxed text-ink/60">
-                A secret is on the clipboard and {warn.name} isn&apos;t on your allowed list. Clippy held this
+                A secret is on the clipboard and {warn.name} isn&apos;t on your allowed list. Dwindle held this
                 paste.
               </p>
               <div className="mt-4 flex flex-col gap-2">

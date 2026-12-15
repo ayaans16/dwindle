@@ -1,7 +1,7 @@
 import AppKit
 import ApplicationServices
 
-/// Marks key events Clippy posts itself, so the tap lets them through.
+/// Marks key events Dwindle posts itself, so the tap lets them through.
 private let repostMarker: Int64 = 0x434C_4950  // "CLIP"
 
 @MainActor
@@ -25,7 +25,7 @@ final class PasteGuard {
 
     static var isTrusted: Bool { AXIsProcessTrusted() }
 
-    /// Adds Clippy to the Accessibility list and shows the system prompt.
+    /// Adds Dwindle to the Accessibility list and shows the system prompt.
     /// Only called after the user turns the paste guard on.
     static func requestTrust() {
         // The value of kAXTrustedCheckOptionPrompt, which Swift 6 won't read

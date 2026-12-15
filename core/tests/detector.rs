@@ -7,7 +7,7 @@
 
 use std::time::{Duration, Instant};
 
-use clippy_core::{MAX_SCAN_BYTES, Pattern, detect};
+use dwindle_core::{MAX_SCAN_BYTES, Pattern, detect};
 
 // 36 characters.
 const GH_BODY: &str = "EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE0";
@@ -541,7 +541,7 @@ const NEGATIVE: &[(&str, &str)] = &[
     ("email address", "someone@example.com"),
     (
         "file path",
-        "/Users/example/Library/Application Support/clippy/config.toml",
+        "/Users/example/Library/Application Support/dwindle/config.toml",
     ),
     ("version string", "v1.2.3-rc.4+build.5"),
     // Near misses: GitHub

@@ -1,6 +1,6 @@
 const points = [
   ["Memory only", "Clipboard contents are never written to disk, logs or crash reports."],
-  ["No network", "Clippy has no network code and asks for no network access."],
+  ["No network", "Dwindle has no network code and asks for no network access."],
   ["No telemetry", "No accounts, no analytics, nothing phoning home."],
   ["Names, not values", "The log records which pattern matched and which app was involved, never the secret."],
 ];
@@ -23,7 +23,7 @@ export function Privacy() {
           ))}
         </dl>
         <p className="mt-10 max-w-2xl text-sm text-muted">
-          Clippy reduces accidental exposure. It cannot stop malware that already reads your clipboard, or a
+          Dwindle reduces accidental exposure. It cannot stop malware that already reads your clipboard, or a
           secret you type, screenshot or drag.
         </p>
       </div>
