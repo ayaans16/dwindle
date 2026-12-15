@@ -1,0 +1,44 @@
+name: Bug
+description: Something in Dwindle doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue will be public.** Don't include a real key, token or password, and check your screenshots for them."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what Dwindle did instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dwindle version
+      description: In Settings, under About.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: "macOS 15.6, Apple silicon"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: |
+        Dwindle's log names the kind of secret and the app, never the secret itself. To get the last 10 minutes, run this in Terminal:
+        `/usr/bin/log show --last 10m --info --predicate 'subsystem == "com.ayaanshaikh.dwindle"'`
+      render: text
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you post
+      options:
+        - label: There is no real key, token or password in this issue.
+          required: true

@@ -138,6 +138,13 @@ Shorten the 30-second timer while testing with `defaults write com.ayaanshaikh.d
 | [`docs/`](docs) | PRD, M0 findings, decisions |
 | [`tools/uniffi-bindgen`](tools/uniffi-bindgen) | Generates the Swift bindings for the core |
 
+## Contributing
+
+Bug reports, missed secret formats and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [code of conduct](CODE_OF_CONDUCT.md). Found a vulnerability? [Report it privately](SECURITY.md).
+
+> [!CAUTION]
+> Never put a real key or token in an issue, test or screenshot. Make one up with the same shape.
+
 ## License
 
 Dwindle is free software under the [GNU General Public License v3.0 or later](LICENSE). You can use, study, change and share it. If you distribute a changed version, you must release its source under the same licence.

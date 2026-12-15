@@ -1,0 +1,42 @@
+name: Missed secret or false alarm
+description: Dwindle missed a secret, or flagged ordinary text.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue will be public.** Never paste the real secret. Describe its shape, or make one up."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - Dwindle missed a secret
+        - Dwindle flagged something that isn't a secret
+    validations:
+      required: true
+  - type: input
+    id: service
+    attributes:
+      label: What kind of text is it?
+      placeholder: "GitLab personal access token"
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: What does it look like?
+      description: The prefix, the length and which characters it uses, or a made-up example.
+      placeholder: "Starts with glpat-, then 20 letters, digits, - or _"
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to the service's documentation (optional)
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you post
+      options:
+        - label: Any example above is made up, not a real secret with a few characters changed.
+          required: true
