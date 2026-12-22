@@ -38,8 +38,20 @@ rm -rf "$STAGING" "$DMG"
 mkdir -p "$STAGING"
 cp -R build/Dwindle.app "$STAGING/"
 ln -s /Applications "$STAGING/Applications"
-hdiutil create -quiet -volname "Dwindle" -srcfolder "$STAGING" -fs HFS+ -format UDZO -ov "$DMG"
-rm -rf "$STAGING"
+cp build/Dwindle.app/Contents/Resources/AppIcon.icns "$STAGING/.VolumeIcon.icns"
+
+# Give the mounted disk Dwindle's icon. The flag that turns .VolumeIcon.icns on
+# belongs to the volume itself, so it needs a writable image first. The .dmg
+# file keeps the system icon: a custom one is lost when a browser downloads it.
+RW="build/dmg-rw.dmg"
+MOUNT="$(mktemp -d)"
+hdiutil create -quiet -volname "Dwindle" -srcfolder "$STAGING" -fs HFS+ -format UDRW -ov "$RW"
+hdiutil attach -quiet -nobrowse -mountpoint "$MOUNT" "$RW"
+xcrun SetFile -a C "$MOUNT" || { hdiutil detach -quiet "$MOUNT"; exit 1; }
+hdiutil detach -quiet "$MOUNT"
+rmdir "$MOUNT"
+hdiutil convert -quiet "$RW" -format UDZO -o "$DMG"
+rm -rf "$STAGING" "$RW"
 codesign --force --timestamp --sign "$CODESIGN_IDENTITY" "$DMG"
 codesign --verify --strict "$DMG"
 
