@@ -11,6 +11,7 @@ private enum DefaultsKey {
     static let allowlist = "Allowlist"
     /// Wall-clock end of a pause; `distantFuture` for "until I resume".
     static let pausedUntil = "PausedUntil"
+    static let welcomeShown = "WelcomeShown"
 }
 
 /// Monotonic milliseconds that keep counting while the Mac sleeps, so a timer
@@ -98,6 +99,19 @@ final class AppController: NSObject, NSApplicationDelegate, PasteGuardDelegate, 
         timer.tolerance = 0.05
         RunLoop.main.add(timer, forMode: .common)  // keep polling while a menu is open
         pollTimer = timer
+
+        showWelcomeOnce()
+    }
+
+    /// With no Dock icon or window, a first launch looks like nothing happened.
+    /// Open Settings once, with a note on where to find Dwindle.
+    private func showWelcomeOnce() {
+        guard !defaults.bool(forKey: DefaultsKey.welcomeShown) else { return }
+        settings.showWelcome = true
+        DispatchQueue.main.async {  // after the app has finished launching
+            self.showSettings()
+            self.defaults.set(true, forKey: DefaultsKey.welcomeShown)
+        }
     }
 
     private func buildMenu() {

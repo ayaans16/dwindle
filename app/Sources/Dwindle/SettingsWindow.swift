@@ -26,6 +26,8 @@ final class SettingsModel: ObservableObject {
     /// Timer choices, in seconds. A value set with `defaults write` is added to the list.
     static let clearAfterChoices: [Double] = [10, 30, 60, 120, 300]
 
+    /// True from the first launch until Dwindle quits.
+    @Published var showWelcome = false
     @Published var clearAfterSeconds: Double = 30
     @Published var launchAtLogin = false
     @Published var launchNeedsApproval = false
@@ -270,6 +272,23 @@ private struct PermissionRow: View {
 
 // MARK: General
 
+private struct WelcomeRow: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 40, height: 40)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Dwindle is running").font(.headline)
+                Text("Look for \(Image(systemName: "doc.on.clipboard")) in the menu bar. If it's hidden, open Dwindle again to get back here.")
+                    .font(.callout).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 private struct GeneralPage: View {
     @ObservedObject var model: SettingsModel
 
@@ -280,6 +299,9 @@ private struct GeneralPage: View {
 
     var body: some View {
         Form {
+            if model.showWelcome {
+                Section { WelcomeRow() }
+            }
             Section {
                 VStack(alignment: .leading, spacing: 10) {
                     SettingLabel(
@@ -299,6 +321,7 @@ private struct GeneralPage: View {
             } footer: {
                 Text("A new time applies to the next secret you copy.")
                     .font(.callout).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             Section {
