@@ -87,7 +87,7 @@ The `KEY=value` rule needs a value of 8 or more characters with a letter and a d
 | M0 Spike | Pasteboard polling, concealed items, privacy prompts | Done on macOS 26; [findings](docs/m0-findings.md). The denied-read case and macOS 14 are still to check |
 | M1 Detect and clear | Detector, menu bar icon, auto-clear | Done |
 | M2 Paste guard | Event tap, allowlist, warning panel, Accessibility onboarding | Done |
-| M3 Polish and ship | Settings window, launch at login, pause, `KEY=value` fallback, signed DMG, landing page | Done; [v0.1.0](https://github.com/ayaans16/dwindle/releases/tag/v0.1.0) is out |
+| M3 Polish and ship | Settings window, launch at login, pause, `KEY=value` fallback, signed DMG, landing page | Done; [released](https://github.com/ayaans16/dwindle/releases) |
 
 Decisions on the PRD's open questions are in [docs/decisions.md](docs/decisions.md); the full spec is [docs/PRD.md](docs/PRD.md).
 
